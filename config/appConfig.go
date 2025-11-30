@@ -9,6 +9,7 @@ import (
 
 type AppConfig struct {
 	ServerPort string
+	Dsn        string
 }
 
 func SetupEnv() (cfg AppConfig, err error) {
@@ -18,12 +19,18 @@ func SetupEnv() (cfg AppConfig, err error) {
 	}
 
 	httpPort := os.Getenv("HTTP_PORT")
-
 	if len(httpPort) < 1 {
+		return AppConfig{}, errors.New("HTTP_PORT not set")
+	}
+
+	Dsn := os.Getenv("DSN")
+
+	if len(Dsn) < 1 {
 		return AppConfig{}, errors.New("HTTP_PORT not set")
 	}
 
 	return AppConfig{
 		ServerPort: httpPort,
+		Dsn:        Dsn,
 	}, nil
 }
